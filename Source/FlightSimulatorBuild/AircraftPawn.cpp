@@ -103,25 +103,26 @@ void AAircraftPawn::updateControlSurfaces()
 
 	for (auto s : surfaces)
 	{
-			if (!s || !s->isControlSurface)
-				continue;
-			switch (s->inputType)
-			{
-			case (EControlInputType::Pitch):
-				s->setFlapAngle(pitchInput * s->inputMultiplier);
-				break;
-			case (EControlInputType::Yaw):
-				s->setFlapAngle(yawInput * s->inputMultiplier);
-				break;
-			case (EControlInputType::Roll):
-				s->setFlapAngle(rollInput * s->inputMultiplier);
-				break;
-			case (EControlInputType::Flaps):
-				s->setFlapAngle(flapInput * s->inputMultiplier);
-				break;
+		if (!s || !s->isControlSurface)
+			continue;
+		switch (s->inputType)
+		{
+		case (EControlInputType::Pitch):
+			s->setFlapAngle(pitchInput * s->inputMultiplier);
+			break;
+		case (EControlInputType::Yaw):
+			s->setFlapAngle(yawInput * s->inputMultiplier);
+			break;
+		case (EControlInputType::Roll):
+			s->setFlapAngle(rollInput * s->inputMultiplier);
+			break;
+		case (EControlInputType::Flaps):
+			s->setFlapAngle(flapInput * s->inputMultiplier);
+			break;
 
-			}
+		}
 	}
+
 }
 
 void AAircraftPawn::updateEngineVectors()

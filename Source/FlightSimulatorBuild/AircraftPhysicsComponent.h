@@ -10,6 +10,12 @@
 #include "2Vector.h"
 #include "AircraftPhysicsComponent.generated.h"
 
+struct FAeroSurfaceData
+{
+	FVector position;
+	FVector rotation;
+	FAeroSurfaceConfig surfaceConfig;
+};
 
 UCLASS( ClassGroup=(Custom), meta=(BlueprintSpawnableComponent) )
 class FLIGHTSIMULATORBUILD_API UAircraftPhysicsComponent : public UActorComponent
@@ -30,13 +36,20 @@ public:
 	TArray<UAircraftEngineComponent*> engines;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Aircraft Physics")
+	TArray<UStaticMeshComponent*> wheels;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Aircraft Physics")
 	float airDensity = 1.2f;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Aircraft Physics")
 	float predictionTimestepFraction = .5f;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Aircraft Physics")
+#ifdef WITH_EDITOR
 	bool enableDebug = true;
+#else
+	bool enableDebug = false;
+#endif
 
 	float simulatedVelocity = 0.f;
 
@@ -52,6 +65,7 @@ public:
 
 	FAeroVector calculateAerodynamicForces(const FVector&, const FVector&, const FVector&, float, const FVector&);
 	FAeroVector calculateEngineForces(const FVector&);
+	void ApplyBrakeForce();
 
 
 protected:

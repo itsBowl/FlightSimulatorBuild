@@ -52,5 +52,6 @@ enum class EControlInputType : uint8
 	Pitch UMETA(DisplayName = "Pitch"),
 	Yaw UMETA(DisplayName = "Yaw"),
 	Roll UMETA(DisplayName = "Roll"),
-	Flaps UMETA(DisplayName = "Flaps")
+	Flaps UMETA(DisplayName = "Flaps"),
+	Brakes UMETA(DisplayName = "Brakes")
 };

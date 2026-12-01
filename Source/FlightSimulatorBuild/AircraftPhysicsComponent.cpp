@@ -21,6 +21,14 @@ void UAircraftPhysicsComponent::BeginPlay()
 
 	GetOwner()->GetComponents<UAerodynamicSurface>(aeroSurfaces);
 	GetOwner()->GetComponents<UAircraftEngineComponent>(engines);
+	TArray<UStaticMeshComponent*> staticMeshes;
+	GetOwner()->GetComponents<UStaticMeshComponent>(staticMeshes);
+
+	for (auto sm : staticMeshes)
+	{
+		if (sm->GetName().Contains("Wheel"))
+			wheels.Add(sm);
+	}
 	physicsComponent = Cast<UPrimitiveComponent>(GetOwner()->GetRootComponent());
 	int count = 0;
 
@@ -91,6 +99,9 @@ void UAircraftPhysicsComponent::TickComponent(float DeltaTime, ELevelTick TickTy
 	//we can modify the add force location to be offset from CoM by swapping it out at some point in development
 	//for now I want a thing what flies, so we're assuming every craft is a pusher from CoM directly
 
+	//the above comment is no longer needed, as engines have been properly implemented. Just use the Engine Component
+
+
 	physicsComponent->AddForceAtLocationLocal(engineForce.p, engineForce.q);
 
 	//physicsComponent->AddForceAtLocation(engineForce.p, engineForce.q);
@@ -111,6 +122,14 @@ FAeroVector UAircraftPhysicsComponent::calculateAerodynamicForces(const FVector&
 		forces += s->calculateForces(vel, density, pos);
 	}
 	return forces;
+}
+
+void UAircraftPhysicsComponent::ApplyBrakeForce()
+{
+	for (auto w : wheels)
+	{
+		physicsComponent->AddForceAtLocationLocal(physicsComponent->GetForwardVector() * -10000.f, w->GetRelativeTransform().GetLocation());
+	}
 }
 
 FAeroVector UAircraftPhysicsComponent::calculateEngineForces(const FVector& com)

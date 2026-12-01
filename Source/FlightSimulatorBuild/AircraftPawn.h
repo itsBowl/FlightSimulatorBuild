@@ -51,6 +51,9 @@ public:
 	UPROPERTY(VisibleAnywhere, BlueprintReadWrite, Category = "Aircraft Controls")
 	float flapInput = 0.f;
 
+	UPROPERTY(VisibleAnywhere, BlueprintReadWrite, Category = "Aircraft Controls")
+	float brakeInput = 0.f;
+
 #if WITH_EDITOR
 	UStaticMeshComponent* CoMMesh;
 	UMaterialInstanceDynamic* material;
